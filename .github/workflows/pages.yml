@@ -62,7 +62,7 @@ jobs:
           <nav aria-label="Profiles">
           <a href="music-composer/">Music Production <span aria-hidden="true">→</span></a>
           <a href="training/">Training <span aria-hidden="true">→</span></a>
-          <a href="film-post/">Film Post-Production <span aria-hidden="true">→</span></a>
+          <a href="film-post/">Post Production <span aria-hidden="true">→</span></a>
           </nav></main></body></html>
           HTML
       - uses: actions/upload-pages-artifact@v3
