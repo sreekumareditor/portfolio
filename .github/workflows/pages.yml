@@ -22,22 +22,47 @@ jobs:
       - name: Prepare portfolio
         run: |
           unzip -q website.zip -d public
-          for profile in music-composer training film-post; do
-            test -s "public/$profile/index.html"
-          done
+          python3 - <<'PY'
+          from pathlib import Path
+
+          back_link = '<nav aria-label="Portfolio navigation" style="width:min(90%,1200px);margin:1rem auto 0;font:inherit"><a href="../" style="color:inherit;text-underline-offset:.25em">← Back to Portfolio</a></nav>'
+          for profile in ('music-composer', 'training', 'film-post'):
+              page = Path('public') / profile / 'index.html'
+              html = page.read_text(encoding='utf-8')
+              assert '</header>' in html, profile
+              page.write_text(html.replace('</header>', '</header>\n' + back_link, 1), encoding='utf-8')
+          PY
+          test -s public/music-composer/assets/sreekumar-nair-portrait.png
           cat > public/index.html <<'HTML'
           <!doctype html>
           <html lang="en">
           <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Sreekumar Nair</title>
-          <style>body{background:#111;color:#f4ede4;font:1.125rem system-ui;margin:12vh auto;padding:0 1.5rem;max-width:42rem}h1{font:clamp(3rem,10vw,6rem) Georgia;margin-bottom:2rem}a{color:inherit;display:block;margin-block:1.25rem;text-underline-offset:.25em}</style>
+          <meta name="description" content="Explore Sreekumar Nair’s music, training and film post-production portfolios.">
+          <title>Sreekumar Nair | Portfolio</title>
+          <style>
+            @font-face{font-family:DM Sans;src:url(music-composer/assets/dm-sans-regular.ttf) format('truetype');font-display:swap}
+            *{box-sizing:border-box}
+            body{margin:0;background:#111;color:#f4ede4;font:1rem/1.5 'DM Sans',system-ui,sans-serif}
+            main{width:min(90%,1200px);min-height:100svh;margin:auto;padding:clamp(2.5rem,8vw,7rem) 0;display:grid;grid-template-columns:1fr 1.1fr;grid-template-areas:'name photo' 'links photo';column-gap:clamp(2rem,7vw,7rem);row-gap:2rem;align-content:center}
+            h1{grid-area:name;align-self:end;margin:0;font:clamp(3rem,6.8vw,6.25rem)/.91 Georgia,serif;letter-spacing:-.055em}
+            img{grid-area:photo;display:block;align-self:center;width:100%;height:auto;border:1px solid #38332d}
+            nav{grid-area:links;align-self:start;border-top:1px solid #38332d}
+            a{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid #38332d;color:inherit;text-decoration:none;font-size:clamp(1rem,1.65vw,1.3rem)}
+            a span{color:#e9bb8b}
+            a:hover,a:focus-visible{color:#e9bb8b}
+            a:focus-visible{outline:2px solid #e9bb8b;outline-offset:4px}
+            @media(max-width:720px){main{min-height:auto;grid-template-columns:1fr;grid-template-areas:'name' 'photo' 'links';gap:1.5rem}h1{font-size:clamp(2.8rem,10vw,4.5rem)}}
+          </style>
           </head>
-          <body><main><h1>Sreekumar Nair</h1><nav aria-label="Profiles">
-          <a href="music-composer/">Music Composer</a>
-          <a href="training/">Training</a>
-          <a href="film-post/">Film Post-Production</a>
+          <body><main>
+          <h1>Sreekumar<br>Nair</h1>
+          <img src="music-composer/assets/sreekumar-nair-portrait.png" alt="Sreekumar Nair in his studio" width="1176" height="941">
+          <nav aria-label="Profiles">
+          <a href="music-composer/">Music Composer <span aria-hidden="true">→</span></a>
+          <a href="training/">Training <span aria-hidden="true">→</span></a>
+          <a href="film-post/">Film Post-Production <span aria-hidden="true">→</span></a>
           </nav></main></body></html>
           HTML
       - uses: actions/upload-pages-artifact@v3
