@@ -1,0 +1,47 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare portfolio
+        run: |
+          unzip -q website.zip -d public
+          for profile in music-composer training film-post; do
+            test -s "public/$profile/index.html"
+          done
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Sreekumar Nair</title>
+          <style>body{background:#111;color:#f4ede4;font:1.125rem system-ui;margin:12vh auto;padding:0 1.5rem;max-width:42rem}h1{font:clamp(3rem,10vw,6rem) Georgia;margin-bottom:2rem}a{color:inherit;display:block;margin-block:1.25rem;text-underline-offset:.25em}</style>
+          </head>
+          <body><main><h1>Sreekumar Nair</h1><nav aria-label="Profiles">
+          <a href="music-composer/">Music Composer</a>
+          <a href="training/">Training</a>
+          <a href="film-post/">Film Post-Production</a>
+          </nav></main></body></html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment
