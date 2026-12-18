@@ -60,7 +60,7 @@ jobs:
           <h1>Sreekumar<br>Nair</h1>
           <img src="music-composer/assets/sreekumar-nair-portrait.png" alt="Sreekumar Nair in his studio" width="1176" height="941">
           <nav aria-label="Profiles">
-          <a href="music-composer/">Music Composer <span aria-hidden="true">→</span></a>
+          <a href="music-composer/">Music Production <span aria-hidden="true">→</span></a>
           <a href="training/">Training <span aria-hidden="true">→</span></a>
           <a href="film-post/">Film Post-Production <span aria-hidden="true">→</span></a>
           </nav></main></body></html>
